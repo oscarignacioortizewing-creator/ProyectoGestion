@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="full-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+        <div class="card p-4 border-top border-success border-5">
+            <h2 class="text-center fw-bold text-success mb-4">Nueva Cuenta</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success w-100 py-2 shadow-sm">Registrarme</button>
+            </form>
+            <p class="text-center mt-3 small"><a href="{% url 'login' %}">Ya tengo cuenta</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

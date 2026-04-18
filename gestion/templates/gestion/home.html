@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Mis Proyectos</h2>
+    <div>
+        <a href="{% url 'nuevo_proyecto' %}" class="btn btn-success">Nuevo Proyecto</a>
+        <a href="{% url 'nueva_tarea' %}" class="btn btn-primary ms-2">Nueva Tarea</a>
+    </div>
+</div>
+
+<div class="row">
+    {% for proyecto in proyectos %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5 class="fw-bold text-primary">{{ proyecto.nombre }}</h5>
+                    <div>
+                        <!-- Botones de Acción -->
+                        <a href="{% url 'editar_proyecto' proyecto.pk %}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <a href="{% url 'eliminar_proyecto' proyecto.pk %}" class="btn btn-sm btn-outline-danger">Borrar</a>
+                    </div>
+                </div>
+                <p>{{ proyecto.descripcion }}</p>
+                <hr>
+                <h6>Tareas vinculadas:</h6>
+                <ul>
+                    {% for tarea in proyecto.tareas.all %}
+                        <li>{{ tarea.titulo }}</li>
+                    {% empty %}
+                        <li class="text-muted">Sin tareas.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
